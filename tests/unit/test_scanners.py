@@ -59,5 +59,52 @@ def test_anr_and_other_flutter_errors() -> None:
 def test_strip_prefix_and_rules() -> None:
     assert strip_prefix("12-27 11:58:47.221  7839  7839 I flutter : hello") == "hello"
     assert strip_prefix("plain") == "plain"
-    assert [r.case_id for r in RULES] == ["SMK-09", "SMK-10", "SMK-11", "SMK-12"]
-    assert [r.severity.value for r in RULES] == ["CRITICAL", "HIGH", "MEDIUM", "HIGH"]
+    assert [r.case_id for r in RULES] == ["SMK-09", "SMK-10", "SMK-11", "SMK-12", "SMK-13"]
+    assert [r.severity.value for r in RULES] == ["CRITICAL", "HIGH", "MEDIUM", "HIGH", "HIGH"]
+    assert RULES[-1].category == "dart-unhandled-exception" and RULES[-1].needle == "Unhandled Exception"
+
+
+SEEDED = "Unhandled Exception: Bad state: seeded unhandled exception"
+
+
+def test_unhandled_exception_real_logcat(fixtures: Path) -> None:
+    text = read(fixtures, "unhandled_run.txt")
+    assert "/Users/" not in text, "personal paths must be redacted from fixtures"
+    found = scan_log(text, PKG)
+    assert [m.message for m in found["unhandled_exception"]] == [SEEDED]
+    m = found["unhandled_exception"][0]
+    assert "dart_vm_initializer.cc" in m.line
+    frames = [strip_prefix(c) for c in m.context[1:]]
+    assert (
+        frames
+        and frames[0].startswith("#0")
+        and all(f.startswith("#") or f == "<asynchronous suspension>" for f in frames)
+    )
+    assert any("_seededUnhandled" in f for f in frames)
+    assert finding_kind(m) == FindingKind.CONFIRMED_DEFECT and confidence(m) == 0.95
+    assert not found["crash"] and not found["flutter_error"] and not found["overflow"]
+
+
+def test_no_unhandled_false_positive_on_other_logs(fixtures: Path) -> None:
+    for name in ("clean_run.txt", "crash_run.txt", "overflow_run.txt"):
+        assert not scan_log(read(fixtures, name), PKG)["unhandled_exception"], name
+
+
+def test_unhandled_and_framework_report_of_same_event_is_one_finding(fixtures: Path) -> None:
+    framework = [
+        "12-27 13:40:00.000  4321  4321 I flutter : ══╡ EXCEPTION CAUGHT BY GESTURE ╞═══",
+        "12-27 13:40:00.000  4321  4321 I flutter : The following StateError was thrown while handling a gesture:",
+        "12-27 13:40:00.000  4321  4321 I flutter : Bad state: seeded unhandled exception",
+    ]
+    other = "12-27 13:40:01.000  4321  4321 I flutter : Another exception was thrown: Bad state: something else"
+    text = "\n".join([*framework, read(fixtures, "unhandled_run.txt"), other])
+    found = scan_log(text, PKG)
+    assert [m.message for m in found["unhandled_exception"]] == [SEEDED]
+    assert [m.message for m in found["flutter_error"]] == ["Another exception was thrown: Bad state: something else"]
+
+
+def test_unhandled_without_stack_keeps_only_the_line() -> None:
+    line = "12-27 13:40:00.000  4321  4321 E flutter : [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: oops"
+    found = scan_log(line + "\n12-27 13:40:00.100  4321  4321 I flutter : unrelated", PKG)
+    m = found["unhandled_exception"][0]
+    assert m.message == "Unhandled Exception: oops" and m.context == [line]

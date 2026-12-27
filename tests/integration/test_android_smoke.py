@@ -43,6 +43,15 @@ def run_test(tmp_path: Path, *extra: str, device: str | None = None) -> tuple[in
     return res.exit_code, report, run_dir
 
 
+def run_config(tmp_path: Path, name: str) -> tuple[int, dict[str, Any], Path]:
+    out = tmp_path / "runs"
+    cfg = ROOT / "examples" / "configs" / name
+    res = runner.invoke(cli.app, ["test", "--config", str(cfg), "--device", SERIAL, "--out-dir", str(out)])
+    run_dir = next(p for p in out.iterdir() if p.is_dir())
+    print(res.output)
+    return res.exit_code, json.loads((run_dir / "report.json").read_text()), run_dir
+
+
 def cases(report: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return {c["id"]: c for c in report["cases"]}
 
@@ -92,3 +101,24 @@ def test_no_device_is_blocked_exit_2(tmp_path: Path) -> None:
     assert code == 2 and report["verdict"] == "blocked"
     assert {c["status"] for c in report["cases"]} == {"blocked"}
     assert all(c["reason"] for c in report["cases"])
+
+
+def test_seeded_crash_via_config_step(tmp_path: Path) -> None:
+    code, report, run_dir = run_config(tmp_path, "seeded-crash.yaml")
+    assert code == 1 and report["verdict"] == "failed"
+    ids = [c["id"] for c in report["cases"]]
+    assert ids.index("SMK-A01") < ids.index("SMK-09")
+    assert cases(report)["SMK-A01"]["status"] == "passed" and cases(report)["SMK-09"]["status"] == "failed"
+    crit = [f for f in report["findings"] if f["severity"] == "CRITICAL"]
+    assert crit and crit[0]["category"] == "crash" and "long-press 'appbar_title'" in crit[0]["steps"]
+    assert "long-press 'appbar_title'" in (run_dir / "report.md").read_text()
+
+
+def test_seeded_unhandled_via_config_step(tmp_path: Path) -> None:
+    code, report, _ = run_config(tmp_path, "seeded-unhandled.yaml")
+    assert code == 1 and report["verdict"] == "failed"
+    assert cases(report)["SMK-A01"]["status"] == "passed" and cases(report)["SMK-13"]["status"] == "failed"
+    assert cases(report)["SMK-09"]["status"] == "passed", "the process stays alive"
+    high = [f for f in report["findings"] if f["category"] == "dart-unhandled-exception"]
+    assert len(high) == 1 and high[0]["severity"] == "HIGH" and "tap 'throw_unhandled'" in high[0]["steps"]
+    assert "seeded unhandled exception" in high[0]["actual"]

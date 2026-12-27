@@ -133,6 +133,7 @@ class TargetConfig(_Strict):
 
 
 ReportFormat = Literal["markdown", "json"]
+STEP_KINDS: tuple[str, ...] = ("tap", "long-press")
 
 
 def _default_formats() -> list[ReportFormat]:
@@ -151,6 +152,11 @@ class QAConfig(_Strict):
     environment: EnvironmentConfig = Field(default_factory=EnvironmentConfig)
     targets: list[TargetConfig] = Field(default_factory=lambda: [TargetConfig()], min_length=1)
     reporting: ReportingConfig = Field(default_factory=ReportingConfig)
+    steps: list[dict[str, str]] = Field(
+        default_factory=list,
+        description="Post-launch steps, same as --action: each item is 'tap: <selector>' or"
+        " 'long-press: <selector>' (text, label or resource-id). Not a flow language.",
+    )
     deferred: dict[str, Any] = Field(
         default_factory=dict,
         exclude=True,
@@ -178,6 +184,24 @@ class QAConfig(_Strict):
         data = dict(data)
         data["deferred"] = {k: data.pop(k) for k in list(data) if k in FUTURE_BLOCKS}
         return data
+
+    @field_validator("steps")
+    @classmethod
+    def _steps(cls, v: list[dict[str, str]]) -> list[dict[str, str]]:
+        for i, item in enumerate(v):
+            if len(item) != 1:
+                raise ValueError(f"steps[{i}]: use exactly one of 'tap: <selector>' or 'long-press: <selector>'")
+            ((kind, selector),) = item.items()
+            if kind not in STEP_KINDS:
+                raise ValueError(f"steps[{i}]: unknown step '{kind}' (supported: tap, long-press)")
+            if not selector.strip():
+                raise ValueError(f"steps[{i}]: '{kind}' needs a selector")
+        return v
+
+    @property
+    def step_actions(self) -> list[str]:
+        """Steps as --action strings ('tap:<selector>'), in file order."""
+        return [f"{kind}:{selector.strip()}" for item in self.steps for kind, selector in item.items()]
 
     @property
     def warnings(self) -> list[str]:

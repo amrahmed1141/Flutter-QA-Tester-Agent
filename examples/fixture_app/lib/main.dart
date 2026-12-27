@@ -6,6 +6,10 @@
 //     throws an uncaught exception on the main looper (FATAL EXCEPTION).
 //  2. RenderFlex overflow: "Overflow demo" screen has a Row of fixed widths
 //     (368 dp + 32 dp padding) that overflows only below 400 dp screen width.
+//  3. Unhandled Dart exception: tap "Throw unhandled" -> an un-awaited async
+//     function throws StateError('seeded unhandled exception'); the engine logs
+//     "Unhandled Exception: Bad state: seeded unhandled exception" and the app
+//     keeps running.
 //
 // Build for flutter-qa with:
 //   flutter build apk --debug --dart-define=flutter.inspector.structuredErrors=false
@@ -43,6 +47,12 @@ class HomeScreen extends StatelessWidget {
     await crashChannel.invokeMethod<void>('crash');
   }
 
+  // Planted bug 3: called without await, so nothing catches the error.
+  Future<void> _seededUnhandled() async {
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    throw StateError('seeded unhandled exception');
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -70,6 +80,18 @@ class HomeScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(builder: (_) => const OverflowScreen()),
                 ),
+              ),
+            ),
+            Semantics(
+              container: true,
+              identifier: 'throw_unhandled',
+              child: ListTile(
+                leading: const Icon(Icons.bug_report_outlined),
+                title: const Text('Throw unhandled'),
+                subtitle: const Text('Un-awaited async error (Unhandled Exception)'),
+                onTap: () {
+                  _seededUnhandled(); // not awaited on purpose
+                },
               ),
             ),
             for (var i = 1; i <= 8; i++)

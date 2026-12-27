@@ -155,7 +155,7 @@ def test_clean_run_all_passed_with_evidence(tmp_path: Path) -> None:
     ctx = make_ctx(tmp_path, FakeController(log("clean_run.txt"), fg_after=3, frames=["red", "blue", "blue"]))
     report = execute(ctx, SmokeEngine())
     assert report.verdict == Verdict.PASSED
-    assert [c.id for c in report.cases] == [f"SMK-{i:02d}" for i in range(1, 13)]
+    assert [c.id for c in report.cases] == [f"SMK-{i:02d}" for i in range(1, 14)]
     assert all(c.status == Status.PASSED and c.evidence for c in report.cases)
     assert report.findings == []
     run = ctx.artifacts.run_dir
@@ -169,7 +169,7 @@ def test_clean_run_all_passed_with_evidence(tmp_path: Path) -> None:
         "report.md",
     ):
         assert (run / name).is_file(), name
-    assert len((run / "steps.jsonl").read_text().splitlines()) == 12
+    assert len((run / "steps.jsonl").read_text().splitlines()) == 13
     shot = (run / "screens/001.png").read_bytes()
     assert hashlib.sha256(shot).hexdigest() == hashlib.sha256(png("blue")).hexdigest()
     assert report.coverage.semantics_ratio == 1.0
@@ -187,8 +187,22 @@ def test_crash_run_failed_critical(tmp_path: Path) -> None:
     crit = [f for f in report.findings if f.severity == Severity.CRITICAL]
     assert len(crit) == 1 and crit[0].id == "QA-20261227-100000-fixture-001" and crit[0].category == "crash"
     assert crit[0].steps[-1] == "long-press 'appbar_title'" and crit[0].screenshot == "screens/002.png"
+    order = [c.id for c in report.cases]
+    assert order.index("SMK-A01") < order.index("SMK-08") < order.index("SMK-09")
     md = (ctx.artifacts.run_dir / "report.md").read_text()
     assert "[CRITICAL] crash" in md and "planted crash" in md
+
+
+def test_unhandled_run_high_finding(tmp_path: Path) -> None:
+    ctl = FakeController(log("unhandled_run.txt"))
+    report = execute(make_ctx(tmp_path, ctl, actions=[Action.parse("tap:throw_unhandled")]), SmokeEngine())
+    assert report.verdict == Verdict.FAILED
+    case = {c.id: c for c in report.cases}
+    assert case["SMK-A01"].status == Status.FAILED  # the home fixture XML predates the throw_unhandled tile
+    assert case["SMK-13"].status == Status.FAILED and case["SMK-09"].status == Status.PASSED
+    f = [f for f in report.findings if f.category == "dart-unhandled-exception"]
+    assert len(f) == 1 and f[0].severity == Severity.HIGH and "seeded unhandled exception" in f[0].actual
+    assert any("#0" in line for line in f[0].logs)
 
 
 def test_overflow_run_medium_finding(tmp_path: Path) -> None:
@@ -204,7 +218,7 @@ def test_no_device_all_blocked(tmp_path: Path) -> None:
     report = execute(make_ctx(tmp_path, None, reason="no Android device"), SmokeEngine())
     assert report.verdict == Verdict.BLOCKED
     assert all(c.status == Status.BLOCKED and c.reason == "no Android device" for c in report.cases)
-    assert len(report.cases) == 12
+    assert len(report.cases) == 13
 
 
 def test_reset_case_and_missing_action_node(tmp_path: Path) -> None:

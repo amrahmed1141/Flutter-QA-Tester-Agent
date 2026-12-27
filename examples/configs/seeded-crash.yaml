@@ -1,0 +1,26 @@
+# flutter-qa config: seeded crash on the fixture app, triggered by an explicit step.
+# Expected: SMK-A01 PASSED, SMK-09 FAILED with a CRITICAL crash finding, verdict FAILED, exit 1.
+version: 1
+
+app:
+  name: fixture
+  android_package: dev.flutterqa.fixture
+
+input:
+  mode: apk
+  apk: ../fixture_app/build/app/outputs/flutter-apk/app-debug.apk   # relative to this file
+
+environment:
+  name: local
+
+targets:
+  - platform: android
+    device: auto          # auto | <AVD name, e.g. qa_small> | <adb serial, e.g. emulator-5554>
+
+reporting:
+  formats: [markdown, json]
+  out_dir: .flutter-qa/runs
+
+# Post-launch steps (same as --action). Only tap and long-press; not a flow language.
+steps:
+  - long-press: appbar_title   # planted native crash (FATAL EXCEPTION)

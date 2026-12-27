@@ -51,6 +51,25 @@ def test_test_without_device_is_blocked_exit_2(tmp_path: Path, monkeypatch: pyte
     assert res.exit_code == 0 and json.loads(body)["verdict"] == "blocked"
 
 
+def test_config_steps_become_actions(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(cli, "resolve_target", lambda spec, adb, reg: (None, "no device"))
+    monkeypatch.setattr(cli, "apk_package", lambda apk: None)
+    (tmp_path / "app.apk").write_bytes(b"x")
+    cfg = tmp_path / "c.yaml"
+    cfg.write_text(
+        "version: 1\napp: {name: fixture, android_package: dev.flutterqa.fixture}\ninput: {mode: apk, apk: app.apk}\n"
+        "steps:\n  - long-press: appbar_title\n"
+    )
+    out = tmp_path / "runs"
+    res = runner.invoke(cli.app, ["test", "--config", str(cfg), "--action", "tap:item_1", "--out-dir", str(out)])
+    assert res.exit_code == 2, res.output
+    run = json.loads((next(out.iterdir()) / "run.json").read_text())
+    assert run["actions"] == ["long-press:appbar_title", "tap:item_1"]
+    report = json.loads((next(out.iterdir()) / "report.json").read_text())
+    ids = [c["id"] for c in report["cases"]]
+    assert ids.index("SMK-A01") < ids.index("SMK-A02") < ids.index("SMK-09")
+
+
 def test_test_usage_errors(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     assert runner.invoke(cli.app, ["test"]).exit_code == 64
     cfg = ROOT / "examples/configs/apk-only.yaml"

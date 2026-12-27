@@ -310,7 +310,10 @@ def test_cmd(
     reset: Annotated[bool, typer.Option("--reset", help="pm clear the package before launch.")] = False,
     action: Annotated[
         list[str] | None,
-        typer.Option("--action", help="Post-launch action, repeatable: tap:<selector> | long-press:<selector>."),
+        typer.Option(
+            "--action",
+            help="Post-launch action, repeatable: tap:<selector> | long-press:<selector> (after config steps).",
+        ),
     ] = None,
     headless: Annotated[bool, typer.Option("--headless/--window", help="With --boot.")] = True,
     out_dir: Annotated[Path | None, typer.Option("--out-dir", help="Override reporting.out_dir.")] = None,
@@ -328,7 +331,8 @@ def test_cmd(
             loaded = LoadedConfig(config=config_from_cli(apk, package, device), path=None)
         else:
             raise ConfigError("pass --config FILE, or --apk PATH and --package PKG")
-        actions = [Action.parse(a) for a in (action or [])]
+        # Config `steps:` run first, then any --action options (same semantics).
+        actions = [Action.parse(a) for a in [*loaded.config.step_actions, *(action or [])]]
     except (ConfigError, ValueError) as exc:
         raise _fail(str(exc), 64) from exc
     cfg = loaded.config

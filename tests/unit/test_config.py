@@ -140,3 +140,34 @@ def test_json_schema() -> None:
     schema = json_schema()
     assert "deferred" not in schema["properties"]
     assert {"version", "app", "input"} <= set(schema["required"])
+
+
+@pytest.mark.parametrize("name", ["seeded-crash.yaml", "seeded-unhandled.yaml"])
+def test_seeded_example_configs(name: str) -> None:
+    loaded = load_config(ROOT / "examples" / "configs" / name)
+    expected = {"seeded-crash.yaml": ["long-press:appbar_title"], "seeded-unhandled.yaml": ["tap:throw_unhandled"]}
+    assert loaded.config.step_actions == expected[name] and loaded.warnings == []
+
+
+def test_steps_tap_and_long_press(tmp_path: Path) -> None:
+    cfg = load_config(
+        write(tmp_path, GOOD + "steps:\n  - tap: open_overflow\n  - long-press: ' appbar_title '\n")
+    ).config
+    assert cfg.step_actions == ["tap:open_overflow", "long-press:appbar_title"]
+    assert load_config(write(tmp_path, GOOD)).config.steps == []
+
+
+@pytest.mark.parametrize(
+    ("steps", "msg"),
+    [
+        ("  - swipe: x\n", "unknown step 'swipe'"),
+        ("  - {tap: a, long-press: b}\n", "exactly one of"),
+        ("  - {}\n", "exactly one of"),
+        ("  - tap: '  '\n", "needs a selector"),
+        ("  - tap: [a, b]\n", "steps"),
+        ("  - flow: {login: x}\n", "steps"),
+    ],
+)
+def test_bad_steps_rejected(tmp_path: Path, steps: str, msg: str) -> None:
+    with pytest.raises(ConfigError, match=msg):
+        load_config(write(tmp_path, GOOD + "steps:\n" + steps))
