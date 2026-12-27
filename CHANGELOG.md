@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased (V1 close, 2026-12-27)
+
+### Added
+- SMK-13 scan: `Unhandled Exception` from the Flutter engine (`dart_vm_initializer.cc`), HIGH,
+  category `dart-unhandled-exception`, with the Dart stack as context. When SMK-12 reports the same error, only the
+  SMK-13 finding is kept.
+- Config `steps:` list (`- tap: <selector>`, `- long-press: <selector>`), the same as `--action`. It runs before
+  any `--action` options.
+- Fixture: a `throw_unhandled` tile (an un-awaited async `StateError('seeded unhandled exception')`).
+- `examples/configs/seeded-crash.yaml` and `examples/configs/seeded-unhandled.yaml`.
+- A real captured logcat fixture `tests/fixtures/logcat/unhandled_run.txt`, plus unit and device tests for both seeded runs.
+
+### Real results (Mac, qa_small)
+- Clean run: 13/13 PASSED (exit 0). Seeded crash from a config step: SMK-A01 PASSED, SMK-09 FAILED CRITICAL (exit 1).
+  Seeded unhandled exception: SMK-13 FAILED HIGH (exit 1).
+- Unit tests: 136 passed, coverage 91%. Device tests: 7 passed in 313.81 s.
+
 ## 0.1.0 (2026-12-27): Phase 1, Android smoke
 
 ### Added
