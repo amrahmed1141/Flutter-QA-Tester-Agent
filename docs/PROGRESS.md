@@ -470,6 +470,26 @@ EXIT=1
 - Spawning the emulator is the one subprocess without its own timeout. It is bounded by the 240 s boot wait and
   terminated if it never appears.
 
+## Known issues (Phase 1.1, fix first in Phase 2)
+
+Found in Staff Engineer's Phase 1 review (approved with nits). Not fixed in Phase 1.
+
+- **(a) Logcat pid captured once.** `engines/smoke.py:164` and `devices/android.py:86-87` capture the app pid once, so
+  if the process restarts, the new pid's lines are missed. Fix: refresh `pidof` at collect time and merge the
+  per-pid dumps. Also scan the unfiltered crash buffer for Flutter errors.
+- **(b) Shutdown doesn't verify the registry pid or start time.** `devices/android.py:263-266` checks only the
+  serial and AVD name against the registry (`run/artifacts.py:122`). Fix: also check the recorded emulator pid and
+  start time, and prune dead entries.
+- **(c) Typer usage errors exit 2,** which collides with BLOCKED (2). Fix: map usage errors to 64.
+- **(d) A secret key can hold a list or dict.** `config/schema.py:48` accepts a list/dict value under a secret-looking
+  key. Fix: reject it like a literal string ("use *_env").
+- **(e) Dashed phone numbers are not redacted** (`util/redact.py:33-37`). Fix: extend the phone pattern to
+  dash/space separated numbers.
+- **(f) Smaller items:**
+  - redact the emulator log written by `spawn_daemon` (`util/proc.py:187`),
+  - reject an empty `reporting.formats` list,
+  - make run-dir names collision-safe (two runs in the same second).
+
 ## Next phase (Phase 2, after review)
 
 Maestro flows and scenarios, the iOS simulator (QA iPhone SE), more planted fixture bugs (sheet, dropdown, back
