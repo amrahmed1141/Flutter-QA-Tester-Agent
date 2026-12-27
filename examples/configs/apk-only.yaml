@@ -1,0 +1,25 @@
+# flutter-qa config: test a prebuilt APK on an Android emulator (Phase 1).
+version: 1
+
+app:
+  name: fixture
+  android_package: dev.flutterqa.fixture
+
+input:
+  mode: apk
+  apk: ../fixture_app/build/app/outputs/flutter-apk/app-debug.apk   # relative to this file
+
+environment:
+  name: local
+
+targets:
+  - platform: android
+    device: auto          # auto | <AVD name, e.g. qa_small> | <adb serial, e.g. emulator-5554>
+
+reporting:
+  formats: [markdown, json]
+  out_dir: .flutter-qa/runs
+
+# Secrets are never written here. Use the NAME of an env var, e.g.:
+#   auth:
+#     password_env: QA_TEST_PASSWORD
