@@ -1,0 +1,100 @@
+### logcat main/system (pid 2615)
+--------- beginning of main
+12-27 11:46:38.387  2615  2615 I utterqa.fixture: Late-enabling -Xcheck:jni
+12-27 11:46:38.634  2615  2615 I utterqa.fixture: Using CollectorTypeCMC GC.
+12-27 11:46:38.640  2615  2615 W utterqa.fixture: Unexpected CPU variant for x86: x86_64.
+12-27 11:46:38.640  2615  2615 W utterqa.fixture: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-27 11:46:38.815  2615  2615 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-27 11:46:39.401  2615  2615 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-27 11:46:39.401  2615  2615 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-27 11:46:39.725  2615  2615 D nativeloader: Configuring clns-9 for other apk /data/app/~~YS0ItsRaN2vQf1JOU5XOiw==/dev.flutterqa.fixture-IFmUHJfXYSVkt_ejK968yQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~YS0ItsRaN2vQf1JOU5XOiw==/dev.flutterqa.fixture-IFmUHJfXYSVkt_ejK968yQ==/lib/x86_64:/data/app/~~YS0ItsRaN2vQf1JOU5XOiw==/dev.flutterqa.fixture-IFmUHJfXYSVkt_ejK968yQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/dev.flutterqa.fixture
+12-27 11:46:39.744  2615  2615 I utterqa.fixture: AssetManager2(0x7ad91bb62eb8) locale list changing from [] to [en-US]
+12-27 11:46:39.778  2615  2615 V GraphicsEnvironment: Currently set values for:
+12-27 11:46:39.778  2615  2615 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-27 11:46:39.778  2615  2615 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-27 11:46:39.779  2615  2615 V GraphicsEnvironment: dev.flutterqa.fixture is not listed in per-application setting
+12-27 11:46:39.779  2615  2615 V GraphicsEnvironment: ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+12-27 11:46:39.779  2615  2615 V GraphicsEnvironment: dev.flutterqa.fixture is not listed in ANGLE allowlist or settings, returning default
+12-27 11:46:39.780  2615  2615 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+--------- beginning of system
+12-27 11:46:39.986  2615  2670 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-27 11:46:39.990  2615  2615 I utterqa.fixture: AssetManager2(0x7ad91bb61bf8) locale list changing from [] to [en-US]
+12-27 11:46:40.055  2615  2615 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+12-27 11:46:40.231  2615  2680 D FlutterJNI: Beginning load of flutter...
+12-27 11:46:40.234  2615  2685 I ResourceExtractor: Resource version mismatch res_timestamp-1-1798364786134
+12-27 11:46:40.661  2615  2680 D nativeloader: Load /data/app/~~YS0ItsRaN2vQf1JOU5XOiw==/dev.flutterqa.fixture-IFmUHJfXYSVkt_ejK968yQ==/base.apk!/lib/x86_64/libflutter.so using class loader ns clns-9 (caller=/data/app/~~YS0ItsRaN2vQf1JOU5XOiw==/dev.flutterqa.fixture-IFmUHJfXYSVkt_ejK968yQ==/base.apk): ok
+12-27 11:46:40.666  2615  2680 D FlutterJNI: flutter (null) was loaded normally!
+12-27 11:46:40.841  2615  2670 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-27 11:46:40.845  2615  2670 I EGL_emulation: Opening libGLESv2_emulation.so
+12-27 11:46:41.023  2615  2670 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-27 11:46:41.038  2615  2670 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-27 11:46:42.731  2615  2685 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/kernel_blob.bin
+12-27 11:46:42.742  2615  2685 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/vm_snapshot_data
+12-27 11:46:42.954  2615  2685 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
+12-27 11:46:43.144  2615  2615 I utterqa.fixture: AssetManager2(0x7ad91bb68318) locale list changing from [] to [en-US]
+12-27 11:46:43.195  2615  2615 W utterqa.fixture: type=1400 audit(0.0:19): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=18053 scontext=u:r:untrusted_app:s0:c217,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=dev.flutterqa.fixture
+12-27 11:46:43.388  2615  2615 D DesktopModeFlags: Toggle override initialized to: OVERRIDE_UNSET
+12-27 11:46:43.681  2615  2754 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-27 11:46:44.221  2615  2772 I flutter : The Dart VM service is listening on http://127.0.0.1:40365/n1S9sS65Bb4=/
+12-27 11:46:45.606  2615  2615 I utterqa.fixture: hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported,test-api) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app) using reflection: allowed
+12-27 11:46:45.607  2615  2615 I utterqa.fixture: hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app) using reflection: allowed
+12-27 11:46:45.607  2615  2615 I utterqa.fixture: hiddenapi: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app) using reflection: allowed
+12-27 11:46:45.607  2615  2615 I utterqa.fixture: hiddenapi: Accessing hidden method Landroid/util/LongArray;->get(I)J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app) using reflection: allowed
+12-27 11:46:45.750  2615  2615 D FlutterRenderer: Width is zero. 0,0
+12-27 11:46:45.791  2615  2615 D CompatChangeReporter: Compat change id reported: 377864165; UID 10217; state: ENABLED
+12-27 11:46:45.904  2615  2615 W HWUI    : Unknown dataspace 0
+12-27 11:46:54.183  2615  2615 W System  : ClassLoader referenced unknown path: 
+12-27 11:46:54.187  2615  2615 D nativeloader: Configuring clns-10 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~YS0ItsRaN2vQf1JOU5XOiw==/dev.flutterqa.fixture-IFmUHJfXYSVkt_ejK968yQ==/lib/x86_64:/data/app/~~YS0ItsRaN2vQf1JOU5XOiw==/dev.flutterqa.fixture-IFmUHJfXYSVkt_ejK968yQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/dev.flutterqa.fixture
+12-27 11:46:54.202  2615  3021 D ProfileInstaller: Installing profile for dev.flutterqa.fixture
+12-27 11:46:54.476  2615  2615 D ViewRootImpl: Skipping stats log for color mode
+12-27 11:46:54.549  2615  2615 I utterqa.fixture: AssetManager2(0x7ad91bb69f38) locale list changing from [] to [en-US]
+12-27 11:46:54.617  2615  2615 I utterqa.fixture: AssetManager2(0x7ad91bb679b8) locale list changing from [] to [en-US]
+12-27 11:46:55.193  2615  3029 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-27 11:46:56.709  2615  2615 D FlutterRenderer: Width is zero. 0,0
+12-27 11:47:03.508  2615  2615 I Choreographer: Skipped 1054 frames!  The application may be doing too much work on its main thread.
+12-27 11:47:03.557  2615  2615 I WindowExtensionsImpl: Initializing Window Extensions, vendor API level=9, activity embedding enabled=true
+12-27 11:47:03.670  2615  2615 D FlutterRenderer: Width is zero. 0,0
+12-27 11:47:03.794  2615  2615 D FlutterJNI: Sending viewport metrics to the engine.
+12-27 11:47:07.258  2615  2626 I utterqa.fixture: Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+12-27 11:47:07.679  2615  2615 W FlutterJNI: Tried to send a platform message response, but FlutterJNI was detached from native C++. Could not send. Response ID: 1
+12-27 11:47:07.682  2615  2615 W FlutterJNI: Tried to send a platform message response, but FlutterJNI was detached from native C++. Could not send. Response ID: 4
+12-27 11:47:07.684  2615  2615 W FlutterJNI: Tried to send a platform message response, but FlutterJNI was detached from native C++. Could not send. Response ID: 5
+12-27 11:47:07.981  2615  2615 I Choreographer: Skipped 258 frames!  The application may be doing too much work on its main thread.
+12-27 11:47:08.033  2615  2615 D FlutterJNI: Sending viewport metrics to the engine.
+12-27 11:47:08.210  2615  2615 D WindowLayoutComponentImpl: Register WindowLayoutInfoListener on Context=dev.flutterqa.fixture.MainActivity@3b2978a, of which baseContext=android.app.ContextImpl@1468de2
+12-27 11:47:08.999  2615  2615 D FlutterJNI: Sending viewport metrics to the engine.
+12-27 11:47:09.022  2615  3278 I HWUI    : Davey! duration=980ms; Flags=1, FrameTimelineVsyncId=30421, IntendedVsync=197654231151, Vsync=197870897809, InputEventId=0, HandleInputStart=197883801441, AnimationStart=197883803268, PerformTraversalsStart=197885341037, DrawStart=198527803828, FrameDeadline=197670897817, FrameStartTime=197882576747, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=198539225409, SyncStart=198540943511, IssueDrawCommandsStart=198542352875, SwapBuffers=198614927742, FrameCompleted=198636699393, DequeueBufferDuration=2558549, QueueBufferDuration=567404, GpuCompleted=198634016561, SwapBuffersCompleted=198636699393, DisplayPresentTime=135059541623745, CommandSubmissionCompleted=198614927742, 
+12-27 11:47:10.030  2615  2615 D InsetsController: hide(ime(), fromIme=false)
+12-27 11:47:10.031  2615  2615 I ImeTracker: dev.flutterqa.fixture:80c0aecb: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-27 11:47:11.249  2615  2627 W utterqa.fixture: Suspending all threads took: 11.216ms
+12-27 11:47:11.250  2615  2627 W utterqa.fixture: Cleared Reference was only reachable from finalizer (only reported once)
+12-27 11:47:11.322  2615  2627 I utterqa.fixture: Background concurrent mark compact GC freed 1900KB AllocSpace bytes, 4(76KB) LOS objects, 49% free, 2338KB/4677KB, paused 12.003ms,16.016ms total 164.844ms
+### logcat crash buffer
+
+### logcat system buffer (lines mentioning dev.flutterqa.fixture)
+12-27 11:46:31.361   681   746 I AppsFilter: interaction: PackageSetting{1fe2f1b dev.flutterqa.fixture/10217} -> PackageSetting{f81052a com.google.android.inputmethod.latin/10159} BLOCKED
+12-27 11:46:37.668  1160  1233 V WindowManagerShell: Transition requested (#11): android.os.BinderProxy@f79c0ac TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10217 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=dev.flutterqa.fixture/.MainActivity } baseActivity=ComponentInfo{dev.flutterqa.fixture/dev.flutterqa.fixture.MainActivity} topActivity=ComponentInfo{dev.flutterqa.fixture/dev.flutterqa.fixture.MainActivity} origActivity=null realActivity=ComponentInfo{dev.flutterqa.fixture/dev.flutterqa.fixture.MainActivity} numActivities=1 lastActiveTime=167317 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@93a175} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{f8b950a dev.flutterqa.fixture.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(124, 324 - 596, 1044) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 720, 1280) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
+12-27 11:46:37.690   681  1660 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=dev.flutterqa.fixture/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-27 11:46:37.795   681  2312 I AppsFilter: interaction: PackageSetting{f78ea3 com.android.microdroid.empty_payload/10208} -> PackageSetting{8df930b dev.flutterqa.fixture/10217} BLOCKED
+12-27 11:46:38.646   681   721 I ActivityManager: Start proc 2615:dev.flutterqa.fixture/u0a217 for next-top-activity {dev.flutterqa.fixture/dev.flutterqa.fixture.MainActivity}
+12-27 11:46:40.030   681   713 E AppHibernationService: Package dev.flutterqa.fixture is not installed for user 0
+12-27 11:46:40.031   681   713 E AppHibernationService: Package dev.flutterqa.fixture is not installed for any user
+12-27 11:46:40.055   681   713 E AppHibernationService: Package dev.flutterqa.fixture is not installed for user 0
+12-27 11:46:40.056   681   713 E AppHibernationService: Package dev.flutterqa.fixture is not installed for any user
+12-27 11:46:41.785   681   719 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=dev.flutterqa.fixture
+12-27 11:46:41.786   681   719 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=dev.flutterqa.fixture
+12-27 11:46:41.786   681   719 D LauncherAppsService: onPackageAdded: Skipping - package filtered for user=UserHandle{0}, packageName=dev.flutterqa.fixture
+12-27 11:46:41.786   681   719 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=dev.flutterqa.fixture
+12-27 11:46:46.726   681   711 V WindowManager: Sent Transition (#11) createdAt=12-27 11:46:37.560 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10217 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=dev.flutterqa.fixture/.MainActivity } baseActivity=ComponentInfo{dev.flutterqa.fixture/dev.flutterqa.fixture.MainActivity} topActivity=ComponentInfo{dev.flutterqa.fixture/dev.flutterqa.fixture.MainActivity} origActivity=null realActivity=ComponentInfo{dev.flutterqa.fixture/dev.flutterqa.fixture.MainActivity} numActivities=1 lastActiveTime=167317 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{26ff4e3 Task{9b01458 #8 type=standard I=dev.flutterqa.fixture/.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{da9ee0 dev.flutterqa.fixture.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(124, 324 - 596, 1044) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 720, 1280) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
+12-27 11:46:46.727   681   711 V WindowManager:         {WCT{RemoteToken{26ff4e3 Task{9b01458 #8 type=standard I=dev.flutterqa.fixture/.MainActivity}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x1f63eec sb=Rect(0, 0 - 720, 1280) eb=Rect(0, 0 - 720, 1280) epz=Point(720, 1280) d=0 taskParent=-1},
+12-27 11:46:46.839   681  1119 D ShortcutService: adding package: dev.flutterqa.fixture userId=0
+12-27 11:46:52.388   681   746 I AppsFilter: interaction: PackageSetting{8df930b dev.flutterqa.fixture/10217} -> PackageSetting{765c7c9 com.google.android.photopicker/10199} BLOCKED
+12-27 11:46:55.557   681   681 I AppsFilter: interaction: PackageSetting{f78ea3 com.android.microdroid.empty_payload/10208} -> PackageSetting{8df930b dev.flutterqa.fixture/10217} BLOCKED
+12-27 11:47:03.562   681  1883 D CoreBackPreview: Window{f11921b u0 dev.flutterqa.fixture/dev.flutterqa.fixture.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d51938c, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-27 11:47:05.084   681   746 I AppsFilter: interaction: PackageSetting{8df930b dev.flutterqa.fixture/10217} -> PackageSetting{2ce271c com.google.android.settings.intelligence/10144} BLOCKED
+12-27 11:47:07.470   681  1119 D ShortcutService: changing package: dev.flutterqa.fixture userId=0
+12-27 11:47:09.022   681  2312 I WindowManager: finishDrawing of relaunch: Window{f11921b u0 dev.flutterqa.fixture/dev.flutterqa.fixture.MainActivity} 23444ms
+12-27 11:47:09.081   681   746 I AppsFilter: interaction: PackageSetting{8df930b dev.flutterqa.fixture/10217} -> PackageSetting{83507f0 com.google.android.as/10140} BLOCKED
+12-27 11:47:11.622   681  1883 W PackageConfigPersister: App-specific configuration not found for packageName: dev.flutterqa.fixture and userId: 0
+12-27 11:47:22.120   681  1137 I AppsFilter: interaction: PackageSetting{8df930b dev.flutterqa.fixture/10217} -> PackageSetting{20a88ce com.google.android.documentsui/10104} BLOCKED
+12-27 11:47:22.621   681   746 I AppsFilter: interaction: PackageSetting{8df930b dev.flutterqa.fixture/10217} -> PackageSetting{6ae5d05 com.google.android.partnersetup/10141} BLOCKED
