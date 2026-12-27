@@ -1,0 +1,97 @@
+# flutter-qa report: {{ r.app.name }}
+
+## Summary
+
+| | |
+|---|---|
+| Verdict | **{{ r.verdict.value | upper }}** |
+| Run | `{{ r.run_id }}` |
+| Cases | {{ r.coverage.cases_total }} total: {{ r.coverage.passed }} passed, {{ r.coverage.failed }} failed, {{ r.coverage.blocked }} blocked, {{ r.coverage.not_executed }} not executed, {{ r.coverage.error }} error |
+| Findings | {{ r.findings | length }}{% for sev in ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"] %}{% set n = r.findings | selectattr("severity", "equalto", sev) | list | length %}{% if n %}, {{ n }} {{ sev }}{% endif %}{% endfor %} |
+{% if r.coverage.semantics_ratio is not none %}
+| Semantics coverage | {{ r.coverage.semantics_labeled }}/{{ r.coverage.semantics_clickable }} clickable nodes labeled ({{ "%.0f" | format(r.coverage.semantics_ratio * 100) }}%) |
+{% endif %}
+| Started (UTC) | {{ r.started_at.strftime("%Y-%m-%d %H:%M:%S") }} |
+| Finished (UTC) | {{ r.finished_at.strftime("%Y-%m-%d %H:%M:%S") }} |
+
+## App / Environment / Device
+
+- **App:** {{ r.app.name }} (`{{ r.app.package }}`){% if r.app.apk %}, APK `{{ r.app.apk }}`{% endif %}
+
+- **Environment:** {{ r.environment }}
+{% if r.device %}
+- **Device:** {{ r.device.name }}, `{{ r.device.id }}`, {{ r.device.os_version }}, {{ r.device.width_px }}x{{ r.device.height_px }} px @ {{ r.device.density }} dpi{% if r.device.width_dp %} ({{ r.device.width_dp }} dp wide){% endif %}{% if r.device.self_booted %}, booted by flutter-qa{% endif %}
+
+{% else %}
+- **Device:** none
+{% endif %}
+
+## Cases
+
+| ID | Case | Status | Actual / reason |
+|---|---|---|---|
+{% for c in r.cases %}
+| {{ c.id }} | {{ c.title | cell }} | {{ c.status.value | upper }} | {{ (c.reason if c.reason and c.status.value != "passed" else c.actual) | cell }} |
+{% endfor %}
+
+## Findings
+
+{% if not findings %}
+No findings.
+{% endif %}
+{% for f in findings %}
+### {{ f.id }} [{{ f.severity.value }}] {{ f.category }}
+
+- **Kind:** {{ f.kind.value }} (confidence {{ "%.2f" | format(f.confidence) }}, source: {{ f.source }})
+{% if f.screen %}
+- **Screen:** {{ f.screen }}
+{% endif %}
+{% if f.screenshot %}
+- **Screenshot:** `{{ f.screenshot }}`
+{% endif %}
+- **Expected:** {{ f.expected }}
+- **Actual:** {{ f.actual }}
+{% if f.steps %}
+- **Steps:** {{ f.steps | join(" → ") }}
+{% endif %}
+{% if f.suggested_fix %}
+- **Suggested fix:** {{ f.suggested_fix }}
+{% endif %}
+- **Evidence:** {{ f.evidence | join(", ") }}
+{% if f.logs %}
+
+```text
+{{ f.logs | join("\n") }}
+```
+{% endif %}
+
+{% endfor %}
+## Evidence
+
+{% for c in r.cases %}
+- **{{ c.id }}** {{ c.title }}: {{ c.evidence | join("; ") if c.evidence else "(none)" }}
+{% endfor %}
+{% if r.artifacts %}
+
+Artifacts in `{{ r.run_dir }}`:
+{% for a in r.artifacts %}
+- `{{ a }}`
+{% endfor %}
+{% endif %}
+{% if r.notes %}
+
+### Notes
+{% for n in r.notes %}
+- {{ n }}
+{% endfor %}
+{% endif %}
+
+## Log excerpt (redacted)
+
+{% if r.log_excerpt %}
+```text
+{{ r.log_excerpt | join("\n") }}
+```
+{% else %}
+No log lines captured.
+{% endif %}
